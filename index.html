@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AEC · Dashboard</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+        :root{--bg:#0b0e14;--bg2:#111820;--bg3:#141c26;--bg4:#1a2330;--border:#2a3340;--text:#e8edf5;--text2:#8896a8;--text3:#c8d0dc;--shadow:rgba(122,169,255,0.15)}
+        .light{--bg:#f0f2f5;--bg2:#ffffff;--bg3:#e8ecf1;--bg4:#d5dce5;--border:#c0c8d4;--text:#1a1f2e;--text2:#5a6678;--text3:#2a3345;--shadow:rgba(0,0,0,0.08)}
+        
+        body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;transition:.3s;position:relative;overflow:hidden}
+        body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;background-image:radial-gradient(1px 1px at 10% 20%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 30% 70%,rgba(255,255,255,0.4),transparent),radial-gradient(1.5px 1.5px at 50% 10%,rgba(255,255,255,0.7),transparent),radial-gradient(1px 1px at 70% 40%,rgba(255,255,255,0.3),transparent),radial-gradient(1px 1px at 90% 80%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 15% 90%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 45% 50%,rgba(255,255,255,0.2),transparent),radial-gradient(1px 1px at 85% 15%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 5% 45%,rgba(255,255,255,0.3),transparent),radial-gradient(1.5px 1.5px at 60% 85%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 35% 30%,rgba(255,255,255,0.2),transparent),radial-gradient(1px 1px at 75% 60%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 20% 55%,rgba(255,255,255,0.3),transparent),radial-gradient(1.5px 1.5px at 95% 45%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 55% 25%,rgba(255,255,255,0.2),transparent),radial-gradient(1px 1px at 40% 75%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 80% 90%,rgba(255,255,255,0.3),transparent),radial-gradient(1px 1px at 10% 65%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 65% 5%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 25% 15%,rgba(255,255,255,0.2),transparent),radial-gradient(1px 1px at 88% 35%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 48% 92%,rgba(255,255,255,0.3),transparent),radial-gradient(1.5px 1.5px at 5% 5%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 72% 72%,rgba(255,255,255,0.2),transparent),radial-gradient(1px 1px at 38% 8%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 92% 68%,rgba(255,255,255,0.3),transparent),radial-gradient(1.5px 1.5px at 18% 38%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 58% 58%,rgba(255,255,255,0.2),transparent),radial-gradient(1px 1px at 78% 25%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 32% 62%,rgba(255,255,255,0.3),transparent),radial-gradient(1.5px 1.5px at 50% 40%,rgba(255,255,255,0.15),transparent)}
+        body.light::before{background-image:radial-gradient(1px 1px at 10% 20%,rgba(100,120,180,0.3),transparent),radial-gradient(1px 1px at 30% 70%,rgba(100,120,180,0.2),transparent),radial-gradient(1.5px 1.5px at 50% 10%,rgba(100,120,180,0.4),transparent),radial-gradient(1px 1px at 70% 40%,rgba(100,120,180,0.15),transparent),radial-gradient(1px 1px at 90% 80%,rgba(100,120,180,0.25),transparent),radial-gradient(1.5px 1.5px at 15% 90%,rgba(100,120,180,0.2),transparent),radial-gradient(1px 1px at 45% 50%,rgba(100,120,180,0.1),transparent),radial-gradient(1px 1px at 85% 15%,rgba(100,120,180,0.3),transparent),radial-gradient(1px 1px at 5% 45%,rgba(100,120,180,0.15),transparent),radial-gradient(1.5px 1.5px at 60% 85%,rgba(100,120,180,0.25),transparent),radial-gradient(1px 1px at 35% 30%,rgba(100,120,180,0.1),transparent),radial-gradient(1px 1px at 75% 60%,rgba(100,120,180,0.2),transparent),radial-gradient(1px 1px at 20% 55%,rgba(100,120,180,0.15),transparent),radial-gradient(1.5px 1.5px at 95% 45%,rgba(100,120,180,0.25),transparent),radial-gradient(1px 1px at 55% 25%,rgba(100,120,180,0.1),transparent),radial-gradient(1px 1px at 40% 75%,rgba(100,120,180,0.2),transparent),radial-gradient(1px 1px at 80% 90%,rgba(100,120,180,0.15),transparent),radial-gradient(1px 1px at 10% 65%,rgba(100,120,180,0.25),transparent),radial-gradient(1.5px 1.5px at 65% 5%,rgba(100,120,180,0.2),transparent),radial-gradient(1px 1px at 25% 15%,rgba(100,120,180,0.1),transparent),radial-gradient(1px 1px at 88% 35%,rgba(100,120,180,0.3),transparent),radial-gradient(1px 1px at 48% 92%,rgba(100,120,180,0.15),transparent),radial-gradient(1.5px 1.5px at 5% 5%,rgba(100,120,180,0.25),transparent),radial-gradient(1px 1px at 72% 72%,rgba(100,120,180,0.1),transparent),radial-gradient(1px 1px at 38% 8%,rgba(100,120,180,0.2),transparent),radial-gradient(1px 1px at 92% 68%,rgba(100,120,180,0.15),transparent),radial-gradient(1.5px 1.5px at 18% 38%,rgba(100,120,180,0.25),transparent),radial-gradient(1px 1px at 58% 58%,rgba(100,120,180,0.1),transparent),radial-gradient(1px 1px at 78% 25%,rgba(100,120,180,0.2),transparent),radial-gradient(1px 1px at 32% 62%,rgba(100,120,180,0.15),transparent),radial-gradient(1.5px 1.5px at 50% 40%,rgba(100,120,180,0.08),transparent)}
+        
+        /* LOADING SCREEN */
+        #loadingScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity 1s ease,transform 1s ease}
+        #loadingScreen.hide{opacity:0;transform:scale(1.05);pointer-events:none}
+        #loadingScreen .logo{font-size:42px;font-weight:700;letter-spacing:6px;margin-bottom:40px;color:var(--text)}
+        #loadingScreen .logo span{color:#7aa9ff}
+        #loadingScreen .loader-wrap{width:280px;height:4px;background:var(--border);border-radius:4px;overflow:hidden;position:relative}
+        #loadingScreen .loader-bar{height:100%;width:0%;background:linear-gradient(90deg,#7aa9ff,rgb(100,150,255));border-radius:4px;transition:width 0.3s ease}
+        #loadingScreen .percent{font-size:48px;font-weight:200;color:var(--text);margin-top:20px;letter-spacing:2px;font-variant-numeric:tabular-nums}
+        #loadingScreen .percent span{color:#7aa9ff;font-weight:400}
+        #loadingScreen .status-text{color:var(--text2);font-size:13px;letter-spacing:2px;margin-top:12px;min-height:24px;transition:opacity 0.5s ease}
+        #loadingScreen .status-text.show{opacity:1}
+        #loadingScreen .status-text.hidden{opacity:0}
+        
+        .top{background:var(--bg2);padding:16px 40px;border-bottom:2px solid #7aa9ff;text-align:center;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+        .top h1{font-size:26px;font-weight:300;letter-spacing:3px;flex:1;text-align:center}.top h1 span{color:#7aa9ff;font-weight:600}
+        .theme-btn{background:var(--bg3);border:2px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;transition:.3s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .theme-btn:hover{transform:scale(1.1);border-color:#7aa9ff}
+        .mn{flex:1;padding:40px 60px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+        .mn .menu-label{color:var(--text);font-size:28px;font-weight:600;letter-spacing:10px;text-transform:uppercase;margin-bottom:30px;text-shadow:0 0 30px var(--shadow)}
+        .mn .btn-wrap{width:100%;max-width:600px;padding:0;border-radius:12px;position:relative;margin-bottom:16px}
+        .mn .btn-wrap::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;border-radius:14px;background:linear-gradient(90deg,rgb(255,0,0),rgb(0,255,0),rgb(0,150,255),rgb(255,0,255),rgb(255,0,0));background-size:300% 100%;animation:rgb 4s linear infinite;z-index:0}
+        @keyframes rgb{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+        .mn .btn{display:block;width:100%;background:var(--bg);color:var(--text);border:0;padding:18px 20px;border-radius:12px;font-weight:600;font-size:20px;cursor:pointer;transition:.3s;letter-spacing:4px;position:relative;z-index:1}
+        .mn .btn:hover{background:var(--bg3);transform:scale(1.01)}
+        .mn .btn-wrap2{width:100%;max-width:600px;padding:0;border-radius:12px;position:relative;margin-bottom:16px}
+        .mn .btn-wrap2::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;border-radius:14px;background:linear-gradient(90deg,rgb(255,0,0),rgb(0,255,0),rgb(0,150,255),rgb(255,0,255),rgb(255,0,0));background-size:300% 100%;animation:rgb 4s linear infinite;z-index:0;animation-delay:2s}
+        .mn .btn2{display:block;width:100%;background:var(--bg);color:var(--text);border:0;padding:18px 20px;border-radius:12px;font-weight:600;font-size:20px;cursor:pointer;transition:.3s;letter-spacing:4px;position:relative;z-index:1}
+        .mn .btn2:hover{background:var(--bg3);transform:scale(1.01)}
+        .mn .btn-wrap3{width:100%;max-width:600px;padding:0;border-radius:12px;position:relative;margin-bottom:16px}
+        .mn .btn-wrap3::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;border-radius:14px;background:linear-gradient(90deg,rgb(255,0,0),rgb(0,255,0),rgb(0,150,255),rgb(255,0,255),rgb(255,0,0));background-size:300% 100%;animation:rgb 4s linear infinite;z-index:0;animation-delay:1s}
+        .mn .btn3{display:block;width:100%;background:var(--bg);color:var(--text);border:0;padding:18px 20px;border-radius:12px;font-weight:600;font-size:20px;cursor:pointer;transition:.3s;letter-spacing:4px;position:relative;z-index:1}
+        .mn .btn3:hover{background:var(--bg3);transform:scale(1.01)}
+        .pg{display:none;width:100%;max-width:600px;text-align:left;margin-top:10px}.pg.aktif{display:block}
+        .pg h3{font-size:22px;font-weight:400;margin-bottom:4px;color:var(--text)}
+        .pg .desc{color:var(--text2);font-size:13px;margin-bottom:22px}
+        .pg .tentang-text{color:var(--text3);font-size:15px;line-height:1.8;text-align:justify;background:var(--bg3);padding:24px;border-radius:12px;border:1px solid var(--border)}
+        .pg .tentang-text .tgl{color:#7aa9ff;font-weight:600}
+        .frm{display:flex;flex-direction:column;gap:14px}
+        .frm label{font-size:13px;color:var(--text2);font-weight:500}
+        .frm label .ops{color:var(--text2);font-weight:400;font-size:11px;margin-left:6px}
+        .frm input{background:var(--bg3);border:1px solid var(--border);padding:12px 16px;border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:.2s;width:100%}
+        .frm input:focus{border-color:#7aa9ff;background:var(--bg4)}
+        .frm .grp{display:flex;flex-direction:column;gap:4px}
+        .frm .err{color:#f28b82;font-size:12px;display:none;margin-top:2px}
+        .frm .err.show{display:block}
+        .frm button{background:#7aa9ff;color:#0b0e14;border:0;padding:14px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;transition:.2s;margin-top:4px}
+        .frm button:hover{background:#6395e8}
+        .frm .sukses{color:#6fcf97;font-size:14px;display:none;text-align:center;padding:10px}
+        .frm .sukses.show{display:block}
+        .back{background:0;border:0;color:var(--text2);cursor:pointer;font-size:13px;margin-bottom:16px;padding:4px 0}
+        .back:hover{color:var(--text)}
+        .loading{display:none;flex-direction:column;align-items:center;gap:16px;padding:40px 0}
+        .loading.show{display:flex}
+        .spin{width:40px;height:40px;border:3px solid var(--border);border-top-color:#7aa9ff;border-radius:50%;animation:spin .8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .load-text{color:var(--text2);font-size:14px;letter-spacing:2px}
+        .footer{color:var(--text2);font-size:11px;letter-spacing:1px;padding:20px 0 10px;text-align:center;width:100%;border-top:1px solid var(--border);margin-top:auto;position:relative;z-index:1}
+        .footer span{color:#7aa9ff}
+        @media(max-width:700px){.top{padding:12px 16px}.top h1{font-size:18px}.theme-btn{width:34px;height:34px;font-size:15px}.mn{padding:20px 20px 10px}.mn .menu-label{font-size:22px;letter-spacing:8px;margin-bottom:20px}.mn .btn-wrap,.mn .btn-wrap2,.mn .btn-wrap3{max-width:100%}.mn .btn,.mn .btn2,.mn .btn3{font-size:17px;padding:15px 20px}.pg{max-width:100%}.pg .tentang-text{font-size:14px;padding:18px}#loadingScreen .logo{font-size:28px}#loadingScreen .percent{font-size:36px}#loadingScreen .loader-wrap{width:220px}}
+    </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+    <div class="logo">PORTAL <span>AEC</span></div>
+    <div class="loader-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    <div class="percent"><span id="percentNum">0</span>%</div>
+    <div class="status-text hidden" id="statusText">Berhasil, sedang mengalihkan ke menu utama</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="top">
+    <h1>Astronomy <span>Education</span> Community</h1>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
+</div>
+<div class="mn">
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="pg aktif">
+        <div class="menu-label">MENU</div>
+        <div class="btn-wrap">
+            <button class="btn" onclick="bukaReg()">[ REGISTER ]</button>
+        </div>
+        <div class="btn-wrap2">
+            <button class="btn2" onclick="bukaTentang()">[ TENTANG AEC ]</button>
+        </div>
+        <div class="btn-wrap3">
+            <button class="btn3" onclick="window.open('https://whatsapp.com/channel/0029VbE8kDwAO7R9izYgju1b', '_blank')">[ SALURAN AEC ]</button>
+        </div>
+    </div>
+    <!-- LOADING -->
+    <div id="loading" class="loading">
+        <div class="spin"></div>
+        <div class="load-text" id="loadText">Mengarahkan ke Form Registrasi...</div>
+    </div>
+    <!-- REGISTRASI -->
+    <div id="registrasi" class="pg">
+        <button class="back" onclick="bukaDash()">← Kembali ke Dashboard</button>
+        <h3>Form Registrasi</h3>
+        <div class="desc">Isi data berikut untuk bergabung dengan komunitas</div>
+        <form class="frm" id="regForm" onsubmit="return false;">
+            <div class="grp"><label>Nama Lengkap</label><input type="text" id="nama" placeholder="Neil Armstrong" required /></div>
+            <div class="grp"><label>Umur</label><input type="number" id="umur" placeholder="Minimal 13 tahun" required /><div class="err" id="errUmur">⚠️ Wajib 13 tahun keatas!</div></div>
+            <div class="grp"><label>Asal Kota</label><input type="text" id="kota" placeholder="Contoh: Bandung" required /></div>
+            <div class="grp"><label>Tujuan Masuk Marga</label><input type="text" id="marga" placeholder="Contoh: Ilmu Astronomi" required /></div>
+            <div class="grp"><label>Nama Akun TikTok <span class="ops">(opsional)</span></label><input type="text" id="tiktok" placeholder="@tiktok.com" /></div>
+            <button type="button" onclick="kirimWA()">Daftar Sekarang</button>
+            <div class="sukses" id="sukses">✅ Pendaftaran berhasil! Selamat bergabung</div>
+        </form>
+    </div>
+    <!-- TENTANG AEC -->
+    <div id="tentang" class="pg">
+        <button class="back" onclick="bukaDash()">← Kembali ke Dashboard</button>
+        <h3>Tentang AEC</h3>
+        <div class="desc">Sekilas tentang komunitas ini</div>
+        <div class="tentang-text">
+            <strong>MARGA</strong> Astronomi Education Community / AEC<br /><br />
+            Didirikan pada <span class="tgl">2026/06/30</span>. Komunitas ini diciptakan untuk para anak astronomi yang sedang mencari marga untuk yang ingin belajar atau sekadar mempunyai sebuah komunitas.<br /><br />
+            Disana kami menyediakan grup khusus share materi, jadi teman-teman bisa belajar dan sekalian ikut quiz dadakan dari admin.<br /><br />
+            <em style="color:var(--text2);">— the end.</em>
+        </div>
+    </div>
+</div>
+<div class="footer">By <span>Astro`dilzz</span></div>
+
+<script>
+let isLight = false;
+const WA_NUMBER = '6285177126077';
+
+// LOADING SCREEN
+let progress = 0;
+const totalDuration = 5000;
+const interval = 30;
+const step = 100 / (totalDuration / interval);
+
+const loaderBar = document.getElementById('loaderBar');
+const percentNum = document.getElementById('percentNum');
+const statusText = document.getElementById('statusText');
+const loadingScreen = document.getElementById('loadingScreen');
+
+function updateLoading() {
+    progress += step;
+    if (progress >= 100) {
+        progress = 100;
+        loaderBar.style.width = '100%';
+        percentNum.textContent = '100';
+        statusText.classList.remove('hidden');
+        statusText.classList.add('show');
+        setTimeout(() => {
+            loadingScreen.classList.add('hide');
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 1000);
+        }, 1200);
+        return;
+    }
+    loaderBar.style.width = progress + '%';
+    percentNum.textContent = Math.round(progress);
+    setTimeout(updateLoading, interval);
+}
+
+window.addEventListener('load', () => {
+    setTimeout(updateLoading, 300);
+});
+
+function toggleTheme(){
+    isLight = !isLight;
+    document.body.classList.toggle('light', isLight);
+    document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+}
+
+function bukaReg(){
+    document.querySelectorAll('.pg').forEach(x=>x.classList.remove('aktif'));
+    document.getElementById('loadText').textContent = 'Mengarahkan ke Form Registrasi...';
+    document.getElementById('loading').classList.add('show');
+    setTimeout(()=>{
+        document.getElementById('loading').classList.remove('show');
+        document.getElementById('registrasi').classList.add('aktif');
+    },1200);
+}
+
+function bukaTentang(){
+    document.querySelectorAll('.pg').forEach(x=>x.classList.remove('aktif'));
+    document.getElementById('loadText').textContent = 'Mengarahkan ke Tentang AEC...';
+    document.getElementById('loading').classList.add('show');
+    setTimeout(()=>{
+        document.getElementById('loading').classList.remove('show');
+        document.getElementById('tentang').classList.add('aktif');
+    },1200);
+}
+
+function bukaDash(){
+    document.querySelectorAll('.pg').forEach(x=>x.classList.remove('aktif'));
+    document.getElementById('loading').classList.remove('show');
+    document.getElementById('dashboard').classList.add('aktif');
+}
+
+function kirimWA(){
+    const nama = document.getElementById('nama').value.trim();
+    const umur = parseInt(document.getElementById('umur').value);
+    const kota = document.getElementById('kota').value.trim();
+    const marga = document.getElementById('marga').value.trim();
+    const tiktok = document.getElementById('tiktok').value.trim() || '-';
+    const err = document.getElementById('errUmur');
+
+    if(!nama){alert('Nama lengkap wajib diisi!');return;}
+    if(!umur||umur<13||isNaN(umur)){err.classList.add('show');return;}
+    err.classList.remove('show');
+    if(!kota){alert('Asal kota wajib diisi!');return;}
+    if(!marga){alert('Tujuan masuk marga wajib diisi!');return;}
+
+    const pesan = `Halo AEC! Saya ingin mendaftar sebagai member:%0A%0A📝 *Nama:* ${nama}%0A📅 *Umur:* ${umur} tahun%0A🏙️ *Asal Kota:* ${kota}%0A🎯 *Tujuan Masuk Marga:* ${marga}%0A📱 *TikTok:* ${tiktok}%0A%0ATerima kasih! 🚀`;
+
+    const url = `https://wa.me/${WA_NUMBER}?text=${pesan}`;
+    window.open(url, '_blank');
+}
+
+document.getElementById('umur').oninput=()=>{
+    const umur=parseInt(document.getElementById('umur').value);
+    if(umur>=13||isNaN(umur))document.getElementById('errUmur').classList.remove('show');
+};
+</script>
+</body>
+</html>
